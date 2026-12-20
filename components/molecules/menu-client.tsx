@@ -59,7 +59,9 @@ export default function MenuClient({ desktopAvatar }: MenuClientProps) {
                 {/* goes to the Doctors section on homepage */}
                 {/* asChild: tells component to render its Child element as the rendered DOM element instead of itself*/}
                 <Button asChild variant="brand" size="lg">
-                    <Link href={"/"} className="text-text-caption-2">Book Appointment</Link>
+                    <a href={"/#our-doctors"} className="text-text-caption-2">
+                        Book Appointment
+                    </a>
                 </Button>
 
                 {/* sign in 'button'*/}
@@ -102,36 +104,34 @@ export default function MenuClient({ desktopAvatar }: MenuClientProps) {
                         {/* Top Items below Menu header */}
                         <ThemeToggle />
 
-                        <Link
+                        <a
                             href="/"
                             className="body-regular text-text-body hover:text-primary py-3"
                             // add event listener to close the sidebar when this link is pressed
                             onClick={closeMobileMenu}
                         >
                             Home
-                        </Link>
+                        </a>
 
-                        <Button
-                            variant="brand"
-                            size="sm"
-                            className="w-full text-text-caption-2 my-2"
-                            onClick={()=> {
-                                closeMobileMenu(); 
-                                handleBookAppointment();
-                            }}
-                        >
+                        <Button asChild variant="brand" size="sm" className="w-full my-2">
+                            <Link
+                                href="/#our-doctors"
+                                onClick={closeMobileMenu}
+                                className="text-text-caption-2"
+                            >
                             Book Appointment
-                        </Button>
+                        </Link>
+                    </Button>
 
-                        <SheetFooter className="w-full">
+                    <SheetFooter className="w-full">
 
-                            {/* MobileUserSignOrAvatar component is self-closing since it has no children */}
-                            <MobileUserSignOrAvator onMobileActionComplete={closeMobileMenu} />
-                        </SheetFooter>
+                        {/* MobileUserSignOrAvatar component is self-closing since it has no children */}
+                        <MobileUserSignOrAvator onMobileActionComplete={closeMobileMenu} />
+                    </SheetFooter>
 
-                    </SheetContent>
-                </Sheet>
-            </nav>
-        </div>
+                </SheetContent>
+            </Sheet>
+        </nav>
+        </div >
     )
 }

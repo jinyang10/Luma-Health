@@ -24,7 +24,7 @@ export default function PatientTestimonials() {
             {/* Responsive Grid Layout */}
 
             {testimonials.length>0 ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full justify-items-center">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full justify-items-center mb-6">
                     {testimonials.map((testimonial) => (
                         <ReviewCard
                             key={testimonial.id}

@@ -93,7 +93,7 @@ export default function MenuClient({ desktopAvatar }: MenuClientProps) {
                         // side="right" means the sheetcontent (sidebar) will appear on the right side
                         side="right"
                         onCloseAutoFocus={handleSheetCloseAutoFocus}
-                        className="flex flex-col items-start p-4 bg-bakcground-2"
+                        className="flex flex-col items-start p-4 bg-background-2"
                     >
                         <SheetHeader className="w-full justify-start flex flex-row items-center border-b ">
                             <SheetTitle className="text-2xl font-bold">Menu</SheetTitle>

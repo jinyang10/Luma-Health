@@ -191,7 +191,7 @@ model AppSettings {
 
 model WorkingDay {
   dayId        String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  dayOfWeek    Int     @unique
+  dayOfWeek    Int     @unique @map("day_of_week") @db.SmallInt
   isWorkingDay Boolean @default(true)
 
   @@map("working_days")

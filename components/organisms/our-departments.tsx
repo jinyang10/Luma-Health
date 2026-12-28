@@ -1,15 +1,35 @@
 import DepartmentCard from "@/components/molecules/departmentcard";
-import allDummyData from "@/db/dummydata";
+// import allDummyData from "@/db/dummydata";
+import { getDepartments } from "@/lib/actions/settings.actions";
+import { DepartmentData } from "@/types";
 
-interface DepartmentData {
-  id: string;
-  name: string;
-  iconName: string;
-}
+// interface DepartmentData {
+//   id: string;
+//   name: string;
+//   iconName: string;
+// }
 
-export default function DepartmentsSection() {
-  const { departments } = allDummyData;
+export default async function DepartmentsSection() {
 
+  // const { departments } = allDummyData;
+
+  let departments:DepartmentData[] = [];
+  let fetchError:string|null = null;
+
+  //try fetching the departments from database
+  try {
+    const result = await getDepartments();
+    if (result.success && result.data) {
+      departments = result.data.departments;
+    } else {
+      fetchError = result.message || "failed to load departments"
+    }
+
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Unknown error occurred";
+    fetchError = message;
+  }
+  
   return (
     <section className="w-full">
       <h2 className="text-center text-text-title mb-8">Our Departments</h2>

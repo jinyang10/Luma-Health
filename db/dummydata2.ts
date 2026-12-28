@@ -23,16 +23,16 @@ export const doctor3Id = "d46cac47-8ae2-4db5-b6e3-99d55cd751cd";
 // These IDs are placeholders. In a real seed, you'd get the actual appointment IDs after creation.
 
 export const appointmentIds = {
-  apt1: "0b396423-ad49-4b04-8763-11371b51100f",
-  apt2: "0ce52fa2-cf09-4f8b-ac9c-f5cff1e1adbd",
-  apt3: "2d0cc466-806c-472d-9caf-835c4aa4725e",
-  apt4: "32aa0c65-688c-42e1-92c9-60d43644d1eb",
-  apt5: "3ed3a484-f67d-42fa-bfe3-0f5f10ca4d13",
-  apt6: "6a20f32b-1c64-400e-b73a-cf91f2413529",
-  apt7: "a242b1f1-1e59-46d3-984e-e2862738b8ea",
-  apt8: "b467cd77-df29-468e-93ae-2588afc864f6",
-  apt9: "eb0ab9fc-6f77-442e-ad2c-2276782f8460",
-  apt10: "fdab53b7-47ee-4702-8070-3991e3dfd05d",
+  apt1: "02582b5a-d956-4591-b809-986f03a2304a",
+  apt2: "02e67dbc-8766-4f5c-a8cf-95b0daa750e4",
+  apt3: "031b13f1-1bcf-42a7-86d6-910debb9a461",
+  apt4: "077300ad-6ab4-407f-8979-e713bcc742bb",
+  apt5: "1a86d545-16ab-438c-a6f6-36a1870758cd",
+  apt6: "2e7b118a-e6e4-458f-b90f-3ed99df6541e",
+  apt7: "6e75cad0-3440-43e7-a326-161d1941253d",
+  apt8: "89ea4c7b-bc2f-42c2-9521-1bd9078f1b82",
+  apt9: "95e8fef5-39dd-498a-b9c0-4f8f24056a6f",
+  apt10: "98b6c576-fb5d-4875-b1af-9ef3165986fe",
 };
 
 // =================================================================================

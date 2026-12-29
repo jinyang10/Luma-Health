@@ -40,7 +40,7 @@ export default function Footer() {
 
                             <div className="flex items-center space-x-2 body-regular text-text-caption-1">
                                 <MapPin className="w-4 h-4 mt-0.5" />
-                                <span>123 Luma Dr, Highland, CA 92346</span>
+                                <span>123 Luma Way, Toronto, ON </span>
                             </div>
                         </div>
 

@@ -104,14 +104,14 @@ export default function MenuClient({ desktopAvatar }: MenuClientProps) {
                         {/* Top Items below Menu header */}
                         <ThemeToggle />
 
-                        <a
+                        <Link
                             href="/"
                             className="body-regular text-text-body hover:text-primary py-3"
                             // add event listener to close the sidebar when this link is pressed
                             onClick={closeMobileMenu}
                         >
                             Home
-                        </a>
+                        </Link>
 
                         <Button asChild variant="brand" size="sm" className="w-full my-2">
                             <Link

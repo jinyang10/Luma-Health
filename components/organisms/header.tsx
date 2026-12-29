@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Plus, Sun } from "lucide-react";
+import { Plus } from "lucide-react";
 import { APP_NAME } from "@/lib/constants";
 import MenuClient from "../molecules/menu-client";
 import SigninOrAvatar from "../molecules/signin-avatar";

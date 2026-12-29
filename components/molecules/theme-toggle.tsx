@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Ghost, Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 
 // useTheme() hook allows the component to access + update
 // the global theme state

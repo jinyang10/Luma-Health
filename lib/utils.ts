@@ -1,7 +1,7 @@
 import { clsx, type ClassValue } from "clsx"
 import { LucideIcon, icons, HelpCircle } from "lucide-react"
 import { twMerge } from "tailwind-merge"
-import * as LucidIcons from "lucide-react"
+
 
 // this function merges styling classes
 export function cn(...inputs: ClassValue[]) {

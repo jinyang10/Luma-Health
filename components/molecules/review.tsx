@@ -12,7 +12,7 @@ interface ReviewCardProps {
 }
 
 export default function ReviewCard({
-    id, name, date, testimonial, rating, avatarUrl,
+    name, date, testimonial, rating, avatarUrl,
 }: ReviewCardProps) {
     return (
         <Card className="flex flex-col gap-4 p-6 w-full max-w-[384px] rounded-lg bg-background border border-border-2">
@@ -57,8 +57,8 @@ export default function ReviewCard({
                                     : "text-gray-200 fill-gray-200"   // Empty gray star fallback
                                     }`}
 
-                                // patient rates 3 starts --> rating = 3 --> 0 1 2 3 4 
-                                // --> only want Stars at 0 1 2 to be filled 
+                            // patient rates 3 starts --> rating = 3 --> 0 1 2 3 4 
+                            // --> only want Stars at 0 1 2 to be filled 
                             />
                         ))}
                     </div>
@@ -70,7 +70,7 @@ export default function ReviewCard({
             <CardContent className="p-0 bg-transparent overflow-hidden flex-grow">
 
                 {/* Body: Review Text */}
-                
+
                 {/* ensure review isn't longer than 3 lines: line-clamp-3 */}
                 <p className="body-regular text-text-body-subtle line-clamp-3">
                     &ldquo;{testimonial}&rdquo;

@@ -20,3 +20,15 @@ export type DoctorSummary = {
     imageUrl: string | null;
 }
 
+//each review: want its id, rating, reviewDate, etc.
+//look at patient testimonial card/component to determine
+export interface DoctorReview {
+    id: string;
+    rating: number | null; //rating optional in schema
+    reviewDate: string;
+    testimonialText: string;
+    patientName: string;
+    patientImage: string | null;
+
+}
+

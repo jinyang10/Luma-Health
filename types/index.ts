@@ -1,4 +1,4 @@
-import { Department, DoctorProfile } from "@/lib/generated/prisma/client";
+import { Department, BannerImage} from "@/lib/generated/prisma/client";
 
 export interface ServerActionResponse<T = any> {
     success: boolean;
@@ -31,4 +31,6 @@ export interface DoctorReview {
     patientImage: string | null;
 
 }
+
+export interface BannerImageData extends BannerImage {};
 

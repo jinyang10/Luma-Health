@@ -1,17 +1,25 @@
 import Image from "next/image";
-import { bannerImageData } from "@/db/dummydata";
+//import { bannerImageData } from "@/db/dummydata";
+import { BannerImageData } from "@/types";
+import { getBanners } from "@/lib/actions/settings.actions";
 
 
-export default function HomeBanner() {
+export default async function HomeBanner() {
 
-    if (!bannerImageData || bannerImageData.length==0) {
-        return (
-            <div className="w-full text-gray-500 mt-5 h-64 md:h-80 lg:h-96 flex items-center justify-center bg-gray-100 dark:bg-gray-800">
-                Banner not available
-            </div>
-        )
-    }
-  const banner = bannerImageData[0];
+  const result = await getBanners();
+
+  if (!result.success ||
+    !result.data ||
+    result.data.length === 0 ||
+    result.data[0].imageUrl === "" ||
+    result.data[0].imageUrl === null) {
+    return (
+      <div className="w-full text-gray-500 mt-5 h-64 md:h-80 lg:h-96 flex items-center justify-center bg-gray-100 dark:bg-gray-800">
+        Banner not available
+      </div>
+    )
+  }
+  const banner = result.data[0];
 
   return (
     //overflow hidden: ensures no content within the element goes beyond the element's boundaries

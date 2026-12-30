@@ -1,10 +1,12 @@
 # Luma Health
 
-A full-stack hospital appointment and admin management system (in development).
+A medical clinic website and appointment platform (in development).
 
-Luma Health is a real-world healthcare web app: patients can book appointments and manage their profiles; staff can run clinic operations from a role-based admin dashboard. It is a project built with a modern AI-assisted workflow.
+**Live site:** https://luma-health-sigma.vercel.app/
 
-**Status:** Frontend in progress. Layout, design system, and core UI components are in place. No database or authentication yet.
+The goal is for patients to book appointments and manage their profiles, and for clinic staff to run day-to-day operations from an admin dashboard. It is built with an AI-assisted workflow.
+
+**Status:** The homepage is finished and deployed. Its banner, departments, doctors, and patient reviews load from a PostgreSQL database, using sample data. Sign-in, booking, and doctor profile pages are not built yet, so the **Sign in** and **View Profile** buttons don't lead anywhere for now.
 
 ## Tech stack
 
@@ -14,36 +16,66 @@ Luma Health is a real-world healthcare web app: patients can book appointments a
 | Language | TypeScript |
 | Styling | Tailwind CSS v4, shadcn/ui, next-themes |
 | Icons | Lucide React |
+| Database | PostgreSQL on Neon, Prisma 7 |
+| Hosting | Vercel |
 
-Planned: Prisma + PostgreSQL, NextAuth v5, Zod, React Hook Form, PayPal, UploadThing, Recharts.
+## What works today
 
-## What's in the repo today
+- Homepage with a banner, departments, doctors, and patient reviews loaded from the database
+- Error and empty states when a section's data can't be loaded
+- Responsive layout: sticky header, footer, desktop nav, and a mobile menu
+- Light and dark themes
+- Book Appointment button that scrolls to the doctors section (booking itself isn't built yet)
+- Loading states on the sign-in and view-profile buttons
 
-- Responsive site chrome: sticky header, footer, desktop nav, and a mobile menu (shadcn Sheet)
-- Light / dark theme toggle
-- Sign-in CTA with a loading state (auth page not wired yet)
-- Book Appointment button (placeholder until scheduling exists)
-- Reusable `DepartmentCard` and `DoctorCard` (preview at `/examples`)
-- Atomic-style component layout: `ui` → `molecules` → `organisms`
-- Design tokens in `app/globals.css` (brand, text, borders, light/dark)
+## Database
+
+The Prisma schema has 12 tables covering users, doctor profiles and leave, appointments, reviews, payments, and site content. The homepage currently uses five of them; the rest are there for the features below.
+
+The homepage is generated at build time, so changes to the data appear after the next deployment.
+
+## Project structure
+
+| Folder | Contents |
+| --- | --- |
+| `app/` | Pages, layouts, and design tokens (`globals.css`) |
+| `components/` | `ui` → `molecules` → `organisms` |
+| `lib/actions/` | Functions that read from the database |
+| `db/` | Prisma client, sample data, and seed scripts |
+| `prisma/` | Schema and migrations |
 
 ## Coming next
 
-1. **Homepage** — hero, departments, and doctors using the cards already built
-2. **Authentication** — NextAuth v5 (sign in / sign up, session)
-3. **Database** — Prisma + PostgreSQL
-4. **Patient profiles** — account and medical details
-5. **Appointment scheduling** — book, view, and manage visits
-6. **Payments** — PayPal checkout
-7. **File uploads** — UploadThing (avatars, documents)
-8. **Admin dashboard** — role-based access for doctors, appointments, users, and site content
-9. **Charts** — Recharts for admin analytics
+1. **Authentication:** sign up, sign in, and sessions
+2. **Doctor and patient profiles**
+3. **Appointment scheduling:** book, view, and manage visits
+4. **Payments**
+5. **File uploads:** profile photos and documents
+6. **Admin dashboard:** role-based access for doctors, appointments, users, and site content
 
 ## Getting started
 
-```bash
-npm install
-npm run dev
-```
+You need Node.js and a PostgreSQL database (the project uses [Neon](https://neon.tech)).
 
-Open [http://localhost:3000](http://localhost:3000).
+1. Install the dependencies:
+
+   ```bash
+   npm install
+   ```
+
+2. Create a `.env` file with your connection string:
+
+   ```bash
+   DATABASE_URL="postgresql://..."
+   ```
+
+   `APP_TIMEZONE` is optional and defaults to `America/Toronto`.
+
+3. Generate the Prisma client and start the app:
+
+   ```bash
+   npx prisma generate
+   npm run dev
+   ```
+
+Open [http://localhost:3000](http://localhost:3000). Sections show a message instead of content until the database has tables and data.
